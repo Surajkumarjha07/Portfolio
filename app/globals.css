@@ -2,85 +2,105 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: "Rubik", sans-serif;
+  @apply bg-void font-sans text-ink;
+  /* faint instrument grid */
+  background-image:
+    linear-gradient(rgba(124, 247, 196, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124, 247, 196, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+:focus-visible {
+  outline: 2px solid #7cf7c4;
+  outline-offset: 3px;
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .hud-label {
+    @apply font-mono text-xs uppercase tracking-[0.2em] text-mist;
+  }
+
+  /* chamfered corners, like stealth panel edges */
+  .facet {
+    clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
+  }
+
+  .panel {
+    @apply border border-edge bg-panel;
+    clip-path: polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px);
+    /* draws the two cut corners that clip-path would otherwise leave without a border */
+    background-image:
+      linear-gradient(135deg, transparent 14.8px, #26303a 15px, #26303a 16.5px, transparent 16.7px),
+      linear-gradient(315deg, transparent 14.8px, #26303a 15px, #26303a 16.5px, transparent 16.7px);
+  }
+
+  .btn {
+    @apply inline-block px-6 py-3 font-display text-sm font-semibold uppercase tracking-widest transition-colors;
+    clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  }
+
+  .btn-solid {
+    @apply bg-hud text-void hover:bg-ink;
+  }
+
+  .btn-ghost {
+    @apply bg-edge text-ink hover:bg-hud hover:text-void;
+  }
+
+  .chip {
+    @apply border border-edge bg-void px-3 py-1 font-mono text-xs text-mist;
+  }
+
+  .field {
+    @apply w-full border border-edge bg-void px-3 py-2 text-sm text-ink focus:border-hud;
   }
 }
 
-.dancingFont {
-  font-family: "Dancing Script", cursive;
-  font-optical-sizing: auto;
-  font-style: normal;
+.scope {
+  background:
+    repeating-radial-gradient(circle, transparent 0 17%, rgba(124, 247, 196, 0.16) 17% calc(17% + 1px)),
+    linear-gradient(transparent calc(50% - 0.5px), rgba(124, 247, 196, 0.14) 0 calc(50% + 0.5px), transparent 0),
+    linear-gradient(90deg, transparent calc(50% - 0.5px), rgba(124, 247, 196, 0.14) 0 calc(50% + 0.5px), transparent 0);
 }
 
-.customScroll::-webkit-scrollbar {
-  width: 4px;
+.sweep {
+  background: conic-gradient(transparent 290deg, rgba(124, 247, 196, 0.22));
+  animation: sweep 6s linear infinite;
 }
 
-.customScroll::-webkit-scrollbar-thumb {
-  background-color: rgb(21, 217, 149);
-  border-radius: 10px;
+.drift {
+  animation: drift 7s ease-in-out infinite;
+  filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.7));
 }
 
-.customScroll::-webkit-scrollbar-track {
-  background-color: #1F2937;
-  border-radius: 10px;
+.flyby {
+  animation: flyby 9s ease-in-out infinite;
 }
 
-.customScroll::-webkit-scrollbar-thumb:hover {
-  background-color: rgb(6, 181, 117);
+@keyframes sweep {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
-.toastSuccess {
-  font-family: "Atlas Grotesk Web", Arial, Helvetica, sans-serif;
-  color: green;
-  font-size: 1.1rem;
-  z-index: 100;
+@keyframes drift {
+  50% { margin-top: -10px; }
 }
 
-.toastError {
-  font-family: "Atlas Grotesk Web", Arial, Helvetica, sans-serif;
-  color: red;
-  font-size: 1.1rem;
-  z-index: 100;
+@keyframes flyby {
+  50% { transform: translateY(-8px); }
 }
 
-@media (max-width: 600px) {
-
-  .toastSuccess,
-  .toastError {
-    font-size: 0.9rem;
-  }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
-/* 
-.rotateDiv{
-  animation: rotated 1s infinite;
-}
-
-@keyframes rotated {
-  0%{
-    rotate: 0deg;
-  }
-  100%{
-    rotate: 360deg;
-  }
-} */
