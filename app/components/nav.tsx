@@ -32,7 +32,7 @@ export default function Nav() {
             </li>
           ))}
           <li>
-            <a href={profile.resume} download="Suraj_Kumar_Jha_Resume.pdf" className="btn btn-ghost !py-2">
+            <a href={profile.resume} download="SurajResume.pdf" className="btn btn-ghost !py-2">
               Resume
             </a>
           </li>

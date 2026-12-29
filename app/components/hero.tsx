@@ -34,7 +34,7 @@ export default function Hero() {
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a href="#work" className="btn btn-solid">View my work</a>
-            <a href={profile.resume} download="Suraj_Kumar_Jha_Resume.pdf" className="btn btn-ghost">Download resume</a>
+            <a href={profile.resume} download="SurajResume.pdf" className="btn btn-ghost">Download resume</a>
           </div>
 
           <ul className="mt-8 flex gap-6">

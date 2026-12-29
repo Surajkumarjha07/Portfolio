@@ -48,6 +48,6 @@ public/          Images and resume
 
 ## Updating content
 
-Text, projects and skills live in [`app/data/content.ts`](app/data/content.ts). To update the resume, replace `public/Resume.pdf`.
+Text, projects and skills live in [`app/data/content.ts`](app/data/content.ts). To update the resume, replace `public/SurajResume.pdf`.
 
 The contact form's EmailJS service, template and public key are set in [`app/components/contact.tsx`](app/components/contact.tsx). Change them to your own if you reuse this code.

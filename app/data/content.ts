@@ -7,7 +7,7 @@ export const profile = {
   github: 'https://github.com/Surajkumarjha07',
   linkedin: 'https://www.linkedin.com/in/suraj-kumar-jha-1946712aa/',
   x: 'https://x.com/Surajkumar_747',
-  resume: '/Resume.pdf',
+  resume: '/SurajResume.pdf',
   url: 'https://portfolio-sigma-black-25.vercel.app', // change this if you move to another domain
 }
 

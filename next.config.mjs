@@ -6,6 +6,7 @@ const nextConfig = {
             { source: '/home', destination: '/', permanent: true },
             { source: '/work', destination: '/#work', permanent: true },
             { source: '/resume', destination: '/#experience', permanent: true },
+            { source: '/Resume.pdf', destination: '/SurajResume.pdf', permanent: true },
             { source: '/services', destination: '/#skills', permanent: true },
             { source: '/contact', destination: '/#contact', permanent: true },
         ];
