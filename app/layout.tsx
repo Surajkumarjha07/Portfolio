@@ -52,14 +52,17 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Nav />
         {children}
         <footer className="mt-28 overflow-hidden border-t border-edge py-12">
-          {/* formation: B-21 in the middle, fighters on its wings */}
-          <div className="flyby shell flex items-start justify-center gap-3 text-mist/80 sm:gap-10">
-            {(['F-35', 'F-22'] satisfies FighterName[]).map((name, i) => (
-              <Fighter key={name} name={name} className={`w-10 sm:w-14 ${i === 0 ? 'mt-16' : 'mt-8'}`} />
+          {/* formation: the B-21 leads with the B-1 behind it, fighters on the wings and an F-15EX at each tip */}
+          <div className="flyby shell flex items-start justify-center gap-2 text-mist/80 sm:gap-8">
+            {(['F-15EX', 'F-35', 'F-22'] satisfies FighterName[]).map((name, i) => (
+              <Fighter key={name} name={name} className={`w-8 sm:w-14 ${['mt-24', 'mt-16', 'mt-8'][i]}`} />
             ))}
-            <Raider className="w-24 text-edge sm:w-56" />
-            {(['F-47', 'F/A-XX'] satisfies FighterName[]).map((name, i) => (
-              <Fighter key={name} name={name} className={`w-10 sm:w-14 ${i === 0 ? 'mt-8' : 'mt-16'}`} />
+            <div className="flex flex-col items-center gap-4">
+              <Raider className="w-24 text-edge sm:w-56" />
+              <Fighter name="B-1" className="w-14 sm:w-24" />
+            </div>
+            {(['F-47', 'F/A-XX', 'F-15EX'] satisfies FighterName[]).map((name, i) => (
+              <Fighter key={name} name={name} className={`w-8 sm:w-14 ${['mt-8', 'mt-16', 'mt-24'][i]}`} />
             ))}
           </div>
           <p className="hud-label mt-8 text-center">© {new Date().getFullYear()} {profile.name}</p>

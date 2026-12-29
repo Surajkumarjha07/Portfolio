@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { areas, flagships, jobHighlights, projects, slug, type Area } from '../data/content'
 import { Fighter, Raider, type FighterName } from './aircraft'
 
-const wingmen: (FighterName | 'B-21')[] = ['F-35', 'F-47', 'F/A-XX', 'B-21']
+const wingmen: (FighterName | 'B-21')[] = ['F-35', 'F-47', 'F/A-XX', 'B-21', 'B-1', 'F-15EX']
 const LOCK_MS = 3500
 const SHOWN = 3 // the rest are behind a "more" link, so the panel keeps its size
 
