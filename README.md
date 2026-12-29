@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Suraj Kumar Jha — Portfolio
 
-## Getting Started
+My personal portfolio: backend and distributed systems work, presented as a dark, aviation-inspired heads-up display.
 
-First, run the development server:
+**Live:** https://portfolio-sigma-black-25.vercel.app
+
+## Highlights
+
+- Radar view of my core areas, each backed by work that proves it
+- Featured projects laid out along a flight path
+- Fighter and bomber silhouettes drawn in SVG, with no image files
+- Contact form that sends email through EmailJS
+- Responsive layout with reduced-motion support
+- SEO basics: metadata, structured data, sitemap, robots and a generated social preview image
+
+## Tech stack
+
+Next.js 14 (App Router), React 18, TypeScript, Tailwind CSS, EmailJS. Deployed on Vercel.
+
+## Getting started
+
+Requires Node.js 24.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Command         | What it does                     |
+| --------------- | -------------------------------- |
+| `npm run dev`   | Start the development server     |
+| `npm run build` | Create a production build        |
+| `npm start`     | Serve the production build       |
+| `npm run lint`  | Check the code with ESLint       |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project structure
 
-## Learn More
+```
+app/
+  components/    Page sections, radar and aircraft drawings
+  data/          Profile, projects and skills
+  layout.tsx     Metadata, fonts and footer
+  page.tsx       The single page
+public/          Images and resume
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Updating content
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Text, projects and skills live in [`app/data/content.ts`](app/data/content.ts). To update the resume, replace `public/Resume.pdf`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The contact form's EmailJS service, template and public key are set in [`app/components/contact.tsx`](app/components/contact.tsx). Change them to your own if you reuse this code.
