@@ -2,7 +2,7 @@
 
 My personal portfolio: backend and distributed systems work, presented as a dark, aviation-inspired heads-up display.
 
-**Live:** https://portfolio-sigma-black-25.vercel.app
+**Live:** https://portfolio-five-beta-l1lom0piv5.vercel.app
 
 ## Highlights
 
